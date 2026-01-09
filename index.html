@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlLang">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PertekAI - Local, Anonymous, Privacy-Focused AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #2d3436;
+            --secondary: #0984e3;
+            --accent: #00b894;
+            --dark: #1e272e;
+            --light: #f5f6fa;
+            --gray: #dfe6e9;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: background-color 0.3s;
+        }
+
+        .language-switcher:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-flag {
+            width: 24px;
+            height: 16px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        .language-text {
+            color: white;
+            font-weight: 500;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--gray);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 2px solid var(--accent);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--gray);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Developer Credit */
+        .developer-credit {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            border-left: 5px solid var(--accent);
+        }
+
+        .developer-credit h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        /* Links Section */
+        .links {
+            padding: 80px 0;
+            background-color: white;
+            text-align: center;
+        }
+
+        .links-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .link-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            transition: transform 0.3s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .link-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .link-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .link-button:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--gray);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        .developer-signature {
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                background-color: var(--primary);
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                width: 200px;
+                z-index: 1000;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .language-switcher {
+                margin-top: 10px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .features, .about, .links {
+                padding: 70px 0;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="image_1767963461694.jpeg" alt="PertekAI Logo" class="logo-img">
+                <div class="logo-text">Pertek<span>AI</span></div>
+            </div>
+            
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#features" data-i18n="nav.features">Features</a></li>
+                    <li><a href="#about" data-i18n="nav.about">About</a></li>
+                    <li><a href="#links" data-i18n="nav.links">Links</a></li>
+                    <li>
+                        <div class="language-switcher" id="languageSwitcher">
+                            <img src="https://flagcdn.com/w20/gb.png" alt="English" class="language-flag" id="currentFlag">
+                            <span class="language-text" id="currentLanguage">EN</span>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 data-i18n="hero.title">Local, <span class="highlight">Anonymous</span>, Privacy-Focused <span class="highlight">AI</span></h1>
+            <p data-i18n="hero.description">PertekAI is a privacy-focused AI solution that never collects your data, runs completely locally, and prioritizes your privacy. No internet connection required, completely under your control.</p>
+            <a href="#links" class="cta-button" data-i18n="hero.button">Explore Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title" data-i18n="features.title">Why PertekAI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3 data-i18n="features.card1.title">Completely Anonymous</h3>
+                    <p data-i18n="features.card1.description">Your identity is never recorded. A system that doesn't collect user data, allowing you to stay anonymous.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-house"></i>
+                    </div>
+                    <h3 data-i18n="features.card2.title">Runs Locally</h3>
+                    <p data-i18n="features.card2.description">No internet connection required. All processes occur on your own device.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-i18n="features.card3.title">Privacy-Focused</h3>
+                    <p data-i18n="features.card3.description">Your data is never sent to the cloud. Full control is in your hands, maximum privacy guarantee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div>
+                    <img src="image_1767963461694.jpeg" alt="PertekAI Visual" class="about-img">
+                </div>
+                <div class="about-text">
+                    <h2 data-i18n="about.title">What is PertekAI?</h2>
+                    <p data-i18n="about.description1">PertekAI is a locally running artificial intelligence platform developed as an alternative to traditional cloud-based AI systems.</p>
+                    <p data-i18n="about.description2">Designed to eliminate privacy concerns. Your data is never shared with third parties, sent to servers, or stored.</p>
+                    <p data-i18n="about.description3">Thanks to its open-source structure, you can check how it works and be sure of its security.</p>
+                    
+                    <!-- Developer Credit -->
+                    <div class="developer-credit">
+                        <h3 data-i18n="about.developer.title">Developer</h3>
+                        <p data-i18n="about.developer.description1">The PertekAI project was developed by <strong>Serçiyan Deniz MAK</strong>.</p>
+                        <p data-i18n="about.developer.description2">A developer aiming to produce privacy-focused technologies with open-source philosophy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Section -->
+    <section class="links" id="links">
+        <div class="container">
+            <h2 class="section-title" data-i18n="links.title">Links</h2>
+            <div class="links-container">
+                <div class="link-card">
+                    <div class="link-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3 data-i18n="links.card1.title">Source Code</h3>
+                    <p data-i18n="links.card1.description">Examine PertekAI's open source codes, contribute, or install on your own system.</p>
+                    <a href="https://github.com/muzrur62/pertek_ai" target="_blank" class="link-button" data-i18n="links.card1.button">Go to GitHub</a>
+                </div>
+                
+                <div class="link-card">
+                    <div class="link-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 data-i18n="links.card2.title">Community & Support</h3>
+                    <p data-i18n="links.card2.description">Ask your questions, share your ideas and interact with our community.</p>
+                    <a href="http://profosyonelyazilim.freeforums.net/" target="_blank" class="link-button" data-i18n="links.card2.button">Join Forum</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Pertek<span>AI</span></div>
+                    <p data-i18n="footer.tagline">Local, anonymous and privacy-focused AI solution.</p>
+                    <p class="developer-signature">Serçiyan Deniz MAK</p>
+                </div>
+                
+                <div>
+                    <h3 data-i18n="footer.quicklinks">Quick Links</h3>
+                    <ul style="list-style: none; margin-top: 15px;">
+                        <li><a href="#home" style="color: var(--gray); text-decoration: none; display: block; margin-bottom: 10px;" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#features" style="color: var(--gray); text-decoration: none; display: block; margin-bottom: 10px;" data-i18n="nav.features">Features</a></li>
+                        <li><a href="#about" style="color: var(--gray); text-decoration: none; display: block; margin-bottom: 10px;" data-i18n="nav.about">About</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 data-i18n="footer.contact">Contact</h3>
+                    <p style="margin-top: 15px;" data-i18n="footer.opensource">Open source community</p>
+                    <p data-i18n="footer.platforms">Through GitHub and Forum</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; <span id="currentYear">2025</span> PertekAI. <span data-i18n="footer.rights">All rights reserved.</span> <span data-i18n="footer.opensourceProject">This is an open source project.</span></p>
+                <p style="margin-top: 10px; font-size: 0.85rem;" data-i18n="footer.developer">Developer: Serçiyan Deniz MAK</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Translation Data -->
+    <script>
+        // Çeviri verileri
+        const translations = {
+            en: {
+                // Navigation
+                "nav.home": "Home",
+                "nav.features": "Features",
+                "nav.about": "About",
+                "nav.links": "Links",
+                
+                // Hero Section
+                "hero.title": "Local, <span class='highlight'>Anonymous</span>, Privacy-Focused <span class='highlight'>AI</span>",
+                "hero.description": "PertekAI is a privacy-focused AI solution that never collects your data, runs completely locally, and prioritizes your privacy. No internet connection required, completely under your control.",
+                "hero.button": "Explore Now",
+                
+                // Features Section
+                "features.title": "Why PertekAI?",
+                "features.card1.title": "Completely Anonymous",
+                "features.card1.description": "Your identity is never recorded. A system that doesn't collect user data, allowing you to stay anonymous.",
+                "features.card2.title": "Runs Locally",
+                "features.card2.description": "No internet connection required. All processes occur on your own device.",
+                "features.card3.title": "Privacy-Focused",
+                "features.card3.description": "Your data is never sent to the cloud. Full control is in your hands, maximum privacy guarantee.",
+                
+                // About Section
+                "about.title": "What is PertekAI?",
+                "about.description1": "PertekAI is a locally running artificial intelligence platform developed as an alternative to traditional cloud-based AI systems.",
+                "about.description2": "Designed to eliminate privacy concerns. Your data is never shared with third parties, sent to servers, or stored.",
+                "about.description3": "Thanks to its open-source structure, you can check how it works and be sure of its security.",
+                "about.developer.title": "Developer",
+                "about.developer.description1": "The PertekAI project was developed by <strong>Serçiyan Deniz MAK</strong>.",
+                "about.developer.description2": "A developer aiming to produce privacy-focused technologies with open-source philosophy.",
+                
+                // Links Section
+                "links.title": "Links",
+                "links.card1.title": "Source Code",
+                "links.card1.description": "Examine PertekAI's open source codes, contribute, or install on your own system.",
+                "links.card1.button": "Go to GitHub",
+                "links.card2.title": "Community & Support",
+                "links.card2.description": "Ask your questions, share your ideas and interact with our community.",
+                "links.card2.button": "Join Forum",
+                
+                // Footer
+                "footer.tagline": "Local, anonymous and privacy-focused AI solution.",
+                "footer.quicklinks": "Quick Links",
+                "footer.contact": "Contact",
+                "footer.opensource": "Open source community",
+                "footer.platforms": "Through GitHub and Forum",
+                "footer.rights": "All rights reserved.",
+                "footer.opensourceProject": "This is an open source project.",
+                "footer.developer": "Developer: Serçiyan Deniz MAK"
+            },
+            tr: {
+                // Navigation
+                "nav.home": "Ana Sayfa",
+                "nav.features": "Özellikler",
+                "nav.about": "Hakkında",
+                "nav.links": "Bağlantılar",
+                
+                // Hero Section
+                "hero.title": "Yerel, <span class='highlight'>Anonim</span>, Gizlilik Odaklı <span class='highlight'>AI</span>",
+                "hero.description": "PertekAI, verilerinizi asla toplamayan, tamamen yerel çalışan, gizliliğinizi ön planda tutan yapay zeka çözümüdür. İnternet bağlantısı gerektirmez, tamamen sizin kontrolünüzde.",
+                "hero.button": "Hemen Keşfet",
+                
+                // Features Section
+                "features.title": "Neden PertekAI?",
+                "features.card1.title": "Tamamen Anonim",
+                "features.card1.description": "Kimliğiniz asla kaydedilmez. Kullanıcı verisi toplamayan, anonim kalmanızı sağlayan bir sistem.",
+                "features.card2.title": "Yerel Çalışır",
+                "features.card2.description": "İnternet bağlantısına ihtiyaç duymaz. Tüm işlemler kendi cihazınızda gerçekleşir.",
+                "features.card3.title": "Gizlilik Odaklı",
+                "features.card3.description": "Verileriniz asla buluta gönderilmez. Tam kontrol sizde, maksimum gizlilik garantisi.",
+                
+                // About Section
+                "about.title": "PertekAI Nedir?",
+                "about.description1": "PertekAI, geleneksel bulut tabanlı AI sistemlerine karşı bir alternatif olarak geliştirilmiş, yerel çalışan yapay zeka platformudur.",
+                "about.description2": "Gizlilik endişelerini ortadan kaldırmak için tasarlandı. Verileriniz asla üçüncü taraflarla paylaşılmaz, sunuculara gönderilmez veya depolanmaz.",
+                "about.description3": "Açık kaynak kodlu yapısı sayesinde nasıl çalıştığını kontrol edebilir, güvenliğinden emin olabilirsiniz.",
+                "about.developer.title": "Geliştirici",
+                "about.developer.description1": "PertekAI projesi <strong>Serçiyan Deniz MAK</strong> tarafından geliştirilmiştir.",
+                "about.developer.description2": "Açık kaynak felsefesi ile gizlilik odaklı teknolojiler üretmeyi hedefleyen bir geliştirici.",
+                
+                // Links Section
+                "links.title": "Bağlantılar",
+                "links.card1.title": "Kaynak Kod",
+                "links.card1.description": "PertekAI'ın açık kaynak kodlarını inceleyin, katkıda bulunun veya kendi sisteminize kurun.",
+                "links.card1.button": "GitHub'a Git",
+                "links.card2.title": "Topluluk & Destek",
+                "links.card2.description": "Sorularınızı sorun, fikirlerinizi paylaşın ve topluluğumuzla etkileşime geçin.",
+                "links.card2.button": "Foruma Katıl",
+                
+                // Footer
+                "footer.tagline": "Yerel, anonim ve gizlilik odaklı yapay zeka çözümü.",
+                "footer.quicklinks": "Hızlı Bağlantılar",
+                "footer.contact": "İletişim",
+                "footer.opensource": "Açık kaynak topluluğu",
+                "footer.platforms": "GitHub ve Forum üzerinden",
+                "footer.rights": "Tüm hakları saklıdır.",
+                "footer.opensourceProject": "Bu bir açık kaynak projesidir.",
+                "footer.developer": "Geliştirici: Serçiyan Deniz MAK"
+            }
+        };
+
+        // Varsayılan dil (İngilizce)
+        let currentLang = 'en';
+        
+        // Sayfa yüklendiğinde çalışacak fonksiyon
+        document.addEventListener('DOMContentLoaded', function() {
+            // Yıl güncelleme
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Dil anahtarına tıklama olayı
+            document.getElementById('languageSwitcher').addEventListener('click', toggleLanguage);
+            
+            // Mobil menü toggle
+            document.querySelector('.mobile-menu').addEventListener('click', function() {
+                const navMenu = document.getElementById('navMenu');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Mobil menüyü kapat
+                        if (window.innerWidth <= 768) {
+                            document.getElementById('navMenu').classList.remove('active');
+                        }
+                    }
+                });
+            });
+        });
+
+        // Dil değiştirme fonksiyonu
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'tr' : 'en';
+            updateContent();
+            updateLanguageSwitcher();
+        }
+
+        // İçeriği güncelle
+        function updateContent() {
+            // Tüm çevrilebilir elementleri bul
+            const translatableElements = document.querySelectorAll('[data-i18n]');
+            
+            translatableElements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                
+                if (translations[currentLang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.value = translations[currentLang][key];
+                    } else if (element.hasAttribute('placeholder')) {
+                        element.setAttribute('placeholder', translations[currentLang][key]);
+                    } else {
+                        // HTML içeriği varsa (span içeren title gibi)
+                        if (translations[currentLang][key].includes('<span')) {
+                            element.innerHTML = translations[currentLang][key];
+                        } else {
+                            element.textContent = translations[currentLang][key];
+                        }
+                    }
+                }
+            });
+            
+            // HTML lang attribute güncelle
+            document.documentElement.lang = currentLang;
+            
+            // Sayfa başlığını güncelle
+            document.title = currentLang === 'en' 
+                ? 'PertekAI - Local, Anonymous, Privacy-Focused AI' 
+                : 'PertekAI - Yerel, Anonim, Gizlilik Odaklı AI';
+        }
+
+        // Dil değiştirici görünümünü güncelle
+        function updateLanguageSwitcher() {
+            const flagElement = document.getElementById('currentFlag');
+            const textElement = document.getElementById('currentLanguage');
+            
+            if (currentLang === 'en') {
+                flagElement.src = 'https://flagcdn.com/w20/gb.png';
+                flagElement.alt = 'English';
+                textElement.textContent = 'EN';
+            } else {
+                flagElement.src = 'https://flagcdn.com/w20/tr.png';
+                flagElement.alt = 'Türkçe';
+                textElement.textContent = 'TR';
+            }
+        }
+
+        // Pencere boyutu değiştiğinde menüyü ayarla
+        window.addEventListener('resize', function() {
+            const navMenu = document.getElementById('navMenu');
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                navMenu.style.display = 'flex';
+            } else {
+                navMenu.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
